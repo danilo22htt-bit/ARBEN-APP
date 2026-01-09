@@ -1,0 +1,8 @@
+{
+  "name": "Arben Evolution",
+  "description": "Uma plataforma minimalista de alto desempenho projetada para facilitar o 'Modo Caverna' - um período de foco profundo, disciplina absoluta e evolução pessoal acelerada.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
