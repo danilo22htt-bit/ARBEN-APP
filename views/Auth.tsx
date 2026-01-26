@@ -43,17 +43,21 @@ export const Auth: React.FC<AuthProps> = ({ onLogin }) => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-6">
       <div className="w-full max-w-md space-y-8 animate-in fade-in zoom-in duration-500">
-        <div className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 bg-white rounded-2xl flex items-center justify-center rotate-45">
-            <div className="w-8 h-8 bg-black -rotate-45 flex items-center justify-center">
-               <ShieldCheck className="text-white" size={24} />
-            </div>
+        <div className="text-center space-y-6">
+          <div className="relative mx-auto w-20 h-20 bg-white rounded-[1.8rem] flex items-center justify-center transform transition-transform hover:rotate-6 duration-500 shadow-2xl shadow-white/5">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-12 h-12">
+              <path d="M16 2L4 30H9L16 14L23 30H28L16 2Z" fill="black"/>
+              <path d="M12 22H20V24H12V22Z" fill="white"/>
+            </svg>
+            <div className="absolute -inset-2 bg-white/5 blur-2xl rounded-full -z-10"></div>
           </div>
-          <h1 className="text-3xl font-black tracking-tighter uppercase">Arben Evolution</h1>
-          <p className="text-zinc-500 text-sm italic">Onde o ruído acaba e a evolução começa.</p>
+          <div className="space-y-1">
+            <h1 className="text-4xl font-black tracking-tighter uppercase italic">Arben Evolution</h1>
+            <p className="text-zinc-500 text-xs font-bold uppercase tracking-[0.3em]">Protocolo de Performance</p>
+          </div>
         </div>
 
-        <div className="bg-zinc-900/50 border border-zinc-800 p-8 rounded-3xl backdrop-blur-sm">
+        <div className="bg-zinc-900/50 border border-zinc-800 p-8 rounded-3xl backdrop-blur-sm shadow-2xl">
           <div className="flex gap-4 mb-8 p-1 bg-black rounded-xl border border-zinc-800">
             <button 
               onClick={() => setIsLogin(true)}
@@ -126,8 +130,8 @@ export const Auth: React.FC<AuthProps> = ({ onLogin }) => {
           </form>
         </div>
 
-        <p className="text-center text-zinc-600 text-xs">
-          Ao entrar, você concorda em manter o silêncio absoluto e o foco total.
+        <p className="text-center text-zinc-600 text-[10px] font-bold uppercase tracking-widest leading-relaxed">
+          Ao entrar, você concorda em manter o silêncio absoluto,<br/>o foco incondicional e a disciplina total.
         </p>
       </div>
     </div>

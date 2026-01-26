@@ -56,7 +56,26 @@ const App: React.FC = () => {
       if (userData) {
         try {
           const parsed = JSON.parse(userData);
-          // Atualizamos todos os estados de uma vez antes de liberar o salvamento
+          
+          // Lógica de Sincronização Temporal (Dia do Ciclo)
+          if (parsed.stats && parsed.stats.isActive && parsed.stats.startDate) {
+            const start = new Date(parsed.stats.startDate);
+            const now = new Date();
+            
+            // Calcula diferença em dias (considerando apenas a data, ignorando horas para ser preciso ao dia)
+            const diffTime = now.getTime() - start.getTime();
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            const calculatedDaysRemaining = Math.max(0, parsed.stats.duration - diffDays);
+            
+            // Se o ciclo acabou
+            if (calculatedDaysRemaining === 0 && parsed.stats.daysRemaining > 0) {
+              parsed.stats.isActive = false;
+            }
+            
+            parsed.stats.daysRemaining = calculatedDaysRemaining;
+          }
+
           if (parsed.routine) setRoutine(parsed.routine);
           if (parsed.stats) setStats(parsed.stats);
           if (parsed.dailyFocus) setDailyFocus(parsed.dailyFocus);
@@ -64,7 +83,6 @@ const App: React.FC = () => {
           console.error("Erro ao carregar dados do usuário:", e);
         }
       } else {
-        // Reset para valores padrão se for um novo usuário sem dados
         setRoutine(INITIAL_ROUTINE);
         setDailyFocus({ notToDo: [], mustDo: [] });
         setStats({
@@ -88,7 +106,6 @@ const App: React.FC = () => {
 
   // 2. Salvamento Automático Protegido
   useEffect(() => {
-    // SÓ salvamos se a carga inicial estiver completa para evitar sobrescrever com defaults
     if (currentUser && isInitialLoadComplete) {
       setIsSaving(true);
       const dataToSave = { routine, stats, dailyFocus };
@@ -102,7 +119,6 @@ const App: React.FC = () => {
   const handleLogin = (user: User) => {
     localStorage.setItem('arben_current_user', JSON.stringify(user));
     setCurrentUser(user);
-    // O useEffect de carregamento cuidará do resto
   };
 
   const handleLogout = () => {
@@ -110,7 +126,6 @@ const App: React.FC = () => {
     setCurrentUser(null);
     setIsInitialLoadComplete(false);
     setActiveTab('overview');
-    // Reset local UI states
     setRoutine(INITIAL_ROUTINE);
     setStats({
       duration: 30,
@@ -126,7 +141,6 @@ const App: React.FC = () => {
     return <Auth onLogin={handleLogin} />;
   }
 
-  // Renderiza um loader simples se o usuário estiver logado mas os dados ainda não foram carregados
   if (!isInitialLoadComplete) {
     return (
       <div className="h-screen bg-black flex items-center justify-center text-white font-black tracking-widest uppercase">

@@ -15,11 +15,15 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onLogout, isSaving, userName }) => {
   return (
     <aside className="w-20 md:w-64 border-r border-zinc-800 flex flex-col items-center md:items-start p-4 md:p-6 transition-all duration-300 bg-black">
-      <div className="mb-12 flex items-center gap-3">
-        <div className="w-8 h-8 bg-white rounded-sm flex items-center justify-center">
-          <div className="w-4 h-4 bg-black rotate-45"></div>
+      <div className="mb-12 flex items-center gap-3 group cursor-pointer" onClick={() => setActiveTab('overview')}>
+        <div className="relative w-10 h-10 flex items-center justify-center">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 transition-transform duration-500 group-hover:scale-110">
+            <path d="M16 2L4 30H9L16 14L23 30H28L16 2Z" fill="white"/>
+            <path d="M12 22H20V24H12V22Z" fill="black"/>
+          </svg>
+          <div className="absolute inset-0 bg-white/10 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
         </div>
-        <h1 className="hidden md:block text-xl font-bold tracking-tighter">ARBEN</h1>
+        <h1 className="hidden md:block text-xl font-black tracking-tighter italic">ARBEN</h1>
       </div>
       
       <nav className="flex-1 w-full space-y-2">

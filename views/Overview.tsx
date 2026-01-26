@@ -23,6 +23,28 @@ export const Overview: React.FC<OverviewProps> = ({ stats, routine, setStats }) 
     }));
   };
 
+  // Lógica de Momentum (Estado Psicológico)
+  const getMomentumStatus = (streak: number) => {
+    if (streak === 0) return { label: "Estado: Inativo", sub: "O sistema aguarda o primeiro passo." };
+    if (streak <= 3) return { label: "Estado: Inércia Rompida", sub: "A primeira barreira foi vencida." };
+    if (streak <= 6) return { label: "Estado: Fluxo Emergente", sub: "O ritmo está sendo estabelecido." };
+    if (streak <= 13) return { label: "Estado: Alta Performance", sub: "A mente começou a se alinhar ao propósito." };
+    if (streak <= 29) return { label: "Estado: Consistência Blindada", sub: "Você se tornou previsivelmente excelente." };
+    return { label: "Estado: Dominância Ativa", sub: "O protocolo agora é sua natureza." };
+  };
+
+  // Lógica de Integridade (Frase Dinâmica)
+  const getIntegrityPhrase = (percent: number) => {
+    if (percent === 0) return "Nenhuma promessa foi cumprida hoje.";
+    if (percent <= 33) return "Você iniciou. Não interrompa o ciclo.";
+    if (percent <= 66) return "O cansaço é uma sugestão, a disciplina é uma ordem.";
+    if (percent < 100) return "Zona crítica. Finalize com precisão.";
+    return "Integridade Restaurada. Compromisso honrado.";
+  };
+
+  const momentum = getMomentumStatus(stats.streak);
+  const integrityPhrase = getIntegrityPhrase(progress);
+
   if (!stats.isActive) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-8 animate-in fade-in zoom-in duration-1000">
@@ -104,6 +126,9 @@ export const Overview: React.FC<OverviewProps> = ({ stats, routine, setStats }) 
               />
             ))}
           </div>
+          <p className="text-[10px] text-zinc-500 font-bold uppercase mt-4 tracking-tighter h-4">
+            {integrityPhrase}
+          </p>
         </div>
 
         {/* Momentum (Streak) */}
@@ -115,7 +140,12 @@ export const Overview: React.FC<OverviewProps> = ({ stats, routine, setStats }) 
               <Zap size={20} className="text-amber-500 fill-amber-500 animate-pulse" />
             </div>
           </div>
-          <p className="text-[10px] text-zinc-600 font-bold uppercase mt-4 tracking-widest">Dias em alta performance</p>
+          <div className="mt-4">
+            <p className="text-[10px] text-white font-black uppercase tracking-widest block">{momentum.label}</p>
+            <p className="text-[10px] text-zinc-600 font-bold uppercase tracking-tighter leading-tight mt-1">
+              {momentum.sub}
+            </p>
+          </div>
         </div>
       </div>
 
